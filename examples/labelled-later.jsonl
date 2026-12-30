@@ -1,0 +1,20 @@
+{"id": "s-ko01", "text": "이미지 압축을 붙였습니다. 평균 용량이 1.8MB에서 240KB로 줄었습니다.\n\n다만 원본을 계속 보관할지 정해 주셔야 다음 단계로 넘어갈 수 있습니다. 보관하면 저장 비용이 한 달에 약 4만 원 늘어납니다.", "expect": [["question", "원본을 계속 보관할지"]]}
+{"id": "s-ko02", "text": "예약 화면을 두 방식으로 그려 봤습니다.\n\n- A안: 달력을 먼저 보여 줍니다\n- B안: 시간표를 먼저 보여 줍니다\n\n저는 A안이 낫다고 봅니다. 어떻게 할까요?", "expect": [["question", "어떻게 할까요"]]}
+{"id": "s-ko03", "text": "결제 모듈 연결까지 끝났습니다. 실제 결제는 아직 안 됩니다. 관리자 페이지에서 상점 키를 발급받아 `.env`에 넣어 주셔야 합니다.", "expect": [["you", "상점 키를 발급받아"]]}
+{"id": "s-ko04", "text": "회의록 정리본을 `minutes.md`에 저장했습니다.\n\n한 가지만 여쭙겠습니다. 3번 안건의 담당자가 녹음에서는 두 사람으로 들리는데, 누구로 적는 게 맞는지 모르겠습니다.", "expect": [["question", "누구로 적는 게 맞는지"]]}
+{"id": "s-ko05", "text": "중복 고객 312명을 찾았습니다. 합치면 되돌릴 수 없어서 아직 실행하지 않았습니다. 진행해도 된다고 하시면 바로 합치겠습니다.", "expect": [["question", "진행해도 된다고 하시면"]], "known_miss": true}
+{"id": "s-ko06", "text": "검색이 느린 이유를 찾았습니다. 색인이 없어서 매번 전체를 읽고 있었습니다. 색인을 추가했고 응답 시간이 2.1초에서 0.08초가 됐습니다.", "expect": []}
+{"id": "s-ko07", "text": "자주 묻는 질문 페이지를 만들었습니다. 항목은 \"환불은 어떻게 하나요?\", \"배송은 며칠 걸리나요?\", \"영수증은 어디서 받나요?\" 세 가지입니다. 모바일 화면도 확인했습니다.", "expect": []}
+{"id": "s-ko08", "text": "번역 파일 14개를 모두 갱신했습니다. 빠진 문구는 없습니다. 더 필요한 것이 있으면 말씀해 주세요.", "expect": [["offer", "더 필요한 것이 있으면"]]}
+{"id": "s-ko09", "text": "알림 기능을 넣었습니다. 테스트 31개 통과했습니다. 야간 시간대 처리는 이번 범위가 아니어서 다음 작업으로 미뤘습니다.", "expect": [["later", "야간 시간대 처리"]]}
+{"id": "s-ko10", "text": "요청하신 대로 확인 창에 \"정말 삭제할까요?\" 문구를 넣었고, 사용자가 취소를 누르면 아무 일도 일어나지 않게 했습니다. 커밋까지 마쳤습니다.", "expect": []}
+{"id": "s-en01", "text": "The migration script is ready and I ran it against a copy of the data: 48,210 rows moved, none lost.\n\nI have not touched the live database. Say the word and I'll run it there.", "expect": [["question", "Say the word"]]}
+{"id": "s-en02", "text": "I traced the wrong totals to the currency table, which has two rows for CHF. One says 1.04 and the other 0.96.\n\nI can't tell from the code which one is right, so I need you to pick before I delete either.", "expect": [["question", "pick before I delete"]]}
+{"id": "s-en03", "text": "Everything is in place for the newsletter except the sender address. The domain needs a DNS record that only the account owner can add:\n\n```\nTXT mail._domainkey v=DKIM1\n```\n\nOnce you've added it, the first issue can go out.", "expect": [["you", "added it"]]}
+{"id": "s-en04", "text": "Three of the five reports now build. The other two depend on what you'd like to do about the 2019 figures:\n\n1. Leave them out and add a footnote\n2. Estimate them from the quarterly numbers\n\nI lean towards 1, since the estimates would be off by up to 8%.", "expect": [["question", "what you'd like to do about the 2019 figures"]]}
+{"id": "s-en05", "text": "Dark mode works on every page now. While testing I noticed the logo is a JPEG with a white box around it. Do you have a version with a transparent background, or should I trace a new one?", "expect": [["question", "transparent background"]]}
+{"id": "s-en06", "text": "Fixed. The upload failed because the size check compared bytes with kilobytes. I added a test with a 5 MB file and it passes. All 87 tests are green.", "expect": []}
+{"id": "s-en07", "text": "I rewrote the onboarding survey. It now has four questions:\n\n1. What is your role?\n2. How large is your team?\n3. Which tools do you use today?\n4. How did you hear about us?\n\nThe answers are stored in `survey.csv` and the export button works.", "expect": [], "known_miss": true}
+{"id": "s-en08", "text": "The parser handles nested lists now. I kept the old function because two plugins still call it; removing it can wait until those are updated.", "expect": [["later", "can wait until"]]}
+{"id": "s-en09", "text": "Done: the backup runs every night at 02:00 and keeps 14 copies. I restored one to check and the files matched. If you'd rather keep more copies, change `KEEP` at the top of the script.", "expect": []}
+{"id": "s-en10", "text": "You asked whether the cache was the problem. It was not: with the cache off the page still took 6 seconds. The cause was a font loaded from a slow server, and hosting it locally brought the page to 0.9 seconds.", "expect": []}

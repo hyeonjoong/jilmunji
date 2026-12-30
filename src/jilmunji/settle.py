@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
-from .find import find, tidy
+from .find import find, recommends, tidy
 from .transcripts import Session, ToolQuestion
 
 ORDER = {"question": 0, "permission": 0, "you": 1, "later": 2, "offer": 3}
@@ -58,7 +58,7 @@ def _asked_by_tool(s: Session, q: ToolQuestion) -> list[Item]:
     for one in q.questions:
         options = [o for o in one.get("options") or [] if isinstance(o, dict)] if isinstance(one.get("options"), list) else []
         labels = [tidy(str(o.get("label", "")), 200) for o in options]
-        best = [x for x in labels if re.search(r"recommended|추천|권장", x, re.I)]
+        best = [x for x in labels if recommends(x)]
         clean = [re.sub(r"\s?\((?:recommended|추천|권장)\)", "", x, flags=re.I) for x in labels]
         pick = clean[labels.index(best[0])] if len(best) == 1 else ""
         out.append(_item(s, "question", tidy(str(one["question"])), q.at, q.ids, choices=clean, recommended=pick, source="tool"))

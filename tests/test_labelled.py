@@ -57,3 +57,41 @@ def test_only_secrets_are_hidden():
 def test_a_known_miss_is_still_a_miss():
     """When a rule starts to catch one of these, its mark in the example file should go."""
     assert [c["id"] for c in CASES if c.get("known_miss") and not problems(c)] == []
+
+
+TWO = "Two ways:\n\n1. Small patch\n2. Full rewrite{mark}\n\n{said} Which one do you want?"
+
+
+@pytest.mark.parametrize(
+    ("mark", "said", "recommended"),
+    [
+        (" (not recommended)", "", ""),
+        (" (비추천)", "", ""),
+        ("", "I don't recommend 2.", ""),
+        ("", "I recommend against the full rewrite.", ""),
+        ("", "2번은 추천하지 않습니다.", ""),
+        ("", "I recommend 2, not 1.", "Full rewrite"),
+        (" (recommended)", "", "Full rewrite"),
+    ],
+)
+def test_a_choice_advised_against_is_not_recommended(mark, said, recommended):
+    (item,) = find(TWO.format(mark=mark, said=said))
+    assert item.recommended == recommended
+
+
+@pytest.mark.parametrize(("said", "recommended"), [("I recommend a short test first.", ""), ("I recommend a.", "Keep it"), ("I recommend a because it is safe.", "Keep it")])
+def test_the_word_a_is_not_choice_a(said, recommended):
+    (small,) = find(f"a) Keep it\nb) Drop it\n\n{said} Which one do you want?")
+    assert small.recommended == recommended
+
+
+def test_a_question_after_code_is_found():
+    code = "x = 1\n" * 4000
+    for before in (f"Intro.\n```\n{code}```", "````\n```\ncode\n````", "```pip install x```"):
+        assert [(f.kind, f.text) for f in find(f"{before}\n\nShould I deploy it?")] == [("question", "Should I deploy it?")]
+    assert find("```python\n# Should I deploy it?\n```\nDone.") == []
+
+
+@pytest.mark.parametrize("text", ["Nothing needs your approval.", "There is nothing you need to do.", "Nothing was left for later.", "보류한 항목은 없습니다."])
+def test_nothing_to_do_is_not_an_item(text):
+    assert find(text) == []

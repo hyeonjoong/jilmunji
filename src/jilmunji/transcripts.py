@@ -22,6 +22,8 @@ COMMAND = re.compile(r"<command-name>/?([\w:-]+)")
 MACHINE = ("<task-notification", "<system-reminder", "<local-command", "<scheduled-task", "<bash-", "[Request interrupted")
 REFUSED = re.compile(r"The user doesn't want to|Permission to use|has been denied|requires approval|haven't granted", re.I)
 NO_ANSWER = re.compile(r"The user doesn't want to|did not answer|didn't answer|no response|timed out|was dismissed", re.I)
+ANSWERED = re.compile(r"(?:User has|Your questions have been) answered", re.I)
+WITH_WORDS = "the user said:"  # a refusal in which the person wrote what to do instead
 SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}")  # never starts with "-": it is printed after --resume
 
 
@@ -213,8 +215,12 @@ class _Reader:
         tool, target, _, ids = self.calls.pop(str(x.get("tool_use_id")), ("", "", None, set()))
         s = self.s
         said = x.get("content") if isinstance(x.get("content"), str) else _text(x.get("content"))
+        words = said.partition(WITH_WORDS)[2].strip() if x.get("is_error") and "The user doesn't want to" in said[:400] else ""
+        if words:
+            self.reply(at, words)
+            return
         if tool == "AskUserQuestion":
-            if not x.get("is_error") and not NO_ANSWER.search(said[:400]):
+            if not x.get("is_error") and (ANSWERED.match(said) or not NO_ANSWER.search(said[:400])):
                 s.tool_questions = [q for q in s.tool_questions if str(x.get("tool_use_id")) not in q.ids]  # this one has its answer
                 self.reply(at, "")
             return

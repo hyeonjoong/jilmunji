@@ -2,6 +2,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -324,8 +325,8 @@ def test_done_uses_the_numbers_of_the_last_sheet(world, capsys):
     key = data(world, capsys)["items"][0]["id"]
     assert cli.main(["done", key]) == 0
     assert "2 marked done" in run(world, capsys)
-    assert cli.main(["done", key, "--undo"]) == 1  # not on the last sheet any more
-    capsys.readouterr()
+    assert run(world, capsys, "done", key, "--undo") == "Back on the sheet: Shall I go ahead?\n"  # an id works after a new sheet too
+    assert texts(data(world, capsys)) == ["Shall I go ahead?"]
 
 
 def test_done_undo(world, capsys):
@@ -398,3 +399,63 @@ def test_transcripts_are_not_changed(world, capsys):
 @pytest.mark.parametrize("seconds, text", [(-5, "0 min"), (59 * 60, "59 min"), (3600, "1 hour"), (86399, "23 hours"), (86400, "1 day"), (3 * 86400, "3 days")])
 def test_age(seconds, text):
     assert age(seconds) == text
+
+
+REFUSAL = "The user doesn't want to proceed with this tool use. The tool use was rejected. To tell you how to proceed, the user said:\n"
+
+
+def test_a_refusal_with_words_is_an_answer(world, capsys):
+    world.session("s1", me(5, "install it"), call(4, "Bash", {"command": "npm install x"}), result(3, REFUSAL + "use pnpm", error=True), agent(2, "Installed with pnpm."))
+    ask = {"questions": [{"question": "Retry the upload?", "options": [{"label": "Yes"}, {"label": "No (not recommended)"}]}]}
+    world.session("s2", me(5, "go"), call(4, "AskUserQuestion", ask), result(3, REFUSAL + "skip it", error=True), agent(2, "Skipped."))
+    assert data(world, capsys)["items"] == []
+    world.session("s3", me(5, "go"), call(4, "Bash", {"command": "rm x"}), result(3, REFUSAL, error=True))
+    world.session("s4", me(5, "go"), call(4, "AskUserQuestion", ask))
+    got = data(world, capsys)["items"]
+    assert [(i["text"], i["recommended"]) for i in got] == [("Retry the upload?", None), ("Bash was refused: rm x", None)]
+
+
+def test_an_answered_tool_question_about_a_timeout_is_settled(world, capsys):
+    ask = {"questions": [{"question": "The upload timed out. Retry?"}]}
+    world.session("s1", me(5, "go"), call(4, "AskUserQuestion", ask), result(3, 'User has answered your questions: "The upload timed out. Retry?"="Yes".'), agent(2, "Uploaded."))
+    assert data(world, capsys)["items"] == []
+
+
+@pytest.mark.skipif(os.name == "nt", reason="Windows reports a closed pipe in another way")
+def test_a_closed_pipe_is_quiet(world):
+    for n in range(300):
+        world.session(f"s{n}", me(5, "go"), agent(4, f"Done.\n\nShould I deploy build number {n} to the staging server now?"))
+    p = subprocess.Popen([sys.executable, "-m", "jilmunji", "--projects", str(world.projects)], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    p.stdout.readline()
+    p.stdout.close()
+    err = p.stderr.read()
+    p.stderr.close()
+    assert (p.wait(timeout=30), err) == (0, b"")
+
+
+def test_done_can_be_undone_after_a_new_sheet(world, capsys):
+    world.session("s1", me(5, "go"), agent(4, "Should I deploy it?"))
+    world.session("s2", me(5, "go"), agent(3, "Should I delete the old table?"))
+    run(world, capsys)
+    run(world, capsys, "done", "1", "2")
+    assert data(world, capsys)["items"] == []
+    assert cli.main(["done", "1", "--undo"]) == 1
+    assert "Run jilmunji done to list the done items" in capsys.readouterr().err
+    listed = run(world, capsys, "done").splitlines()
+    assert [x.split("  ", 1)[1] for x in listed[:2]] == ["Should I deploy it?", "Should I delete the old table?"]
+    key = listed[1].split()[0]
+    assert run(world, capsys, "done", key, "--undo") == "Back on the sheet: Should I delete the old table?\n"
+    assert texts(data(world, capsys)) == ["Should I delete the old table?"]
+    # Number 1 is now an item that is not done: it must not be reported as brought back.
+    assert cli.main(["done", "1", "--undo"]) == 1
+    capsys.readouterr()
+
+
+def test_done_marks_of_the_first_version_still_work(world, capsys):
+    world.session("s1", me(5, "go"), agent(4, "Should I deploy it?"))
+    key = data(world, capsys)["items"][0]["id"]
+    cli.save_state({"done": {key: 1767000000}, "last": []})
+    assert data(world, capsys)["items"] == []
+    assert run(world, capsys, "done").startswith(f"{key}  (marked by version 0.1.0")
+    run(world, capsys, "done", key, "--undo")
+    assert texts(data(world, capsys)) == ["Should I deploy it?"]

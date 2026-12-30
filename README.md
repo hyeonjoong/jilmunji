@@ -10,7 +10,8 @@ A jilmunji is a question sheet in Korean. This one reads the transcripts Claude 
 
 ```
 2 waiting for an answer, 1 only you can do, 1 left for later, 1 offers
-last 7 days: 4 sessions read, 1 automated runs left out, 0 settled, 0 marked done
+all time: 4 sessions read, 1 automated runs left out, 0 settled, 0 marked done
+1 earlier question or request counts as answered only because you wrote later in the same session (--replied lists them)
 
 Waiting for your answer
 
@@ -50,6 +51,7 @@ jilmunji
 | `jilmunji` | the sheet for today and the last 7 days |
 | `jilmunji --all`, `--days 30` | a longer period |
 | `jilmunji done 2 5` | takes items off, by the numbers of the last sheet. `--undo` puts them back |
+| `jilmunji done` | lists the done items with their ids. After a new sheet the numbers have changed, so use the id: `jilmunji done ID --undo` |
 | `jilmunji answer` | goes through the items one by one and writes a new Markdown file with your answers per session, ready to paste |
 | `jilmunji --settled` | also lists what was left out as settled, with the reason |
 | `jilmunji --replied` | also lists earlier questions that count as answered only because you wrote later in the same session |
@@ -60,7 +62,7 @@ The command to go back to a session is printed and never run.
 
 ## What is on the sheet
 
-1. Waiting for your answer: questions and choices at the end of a turn, a question tool call that was never answered, and a refused permission when you refused it yourself or the agent's last message says something was blocked.
+1. Waiting for your answer: questions and choices at the end of a turn, a question tool call that was never answered, and a refused permission when you refused it without a word or the agent's last message says something was blocked.
 2. Only you can do these: "you need to add the key", "please log in".
 3. Left for later by the agent: "I left the retry for later".
 4. Offers: "let me know if you want a test". They need no answer and come last.
@@ -69,7 +71,7 @@ Within each part the longest wait comes first.
 
 ## What counts as settled
 
-- You wrote anything later in the same session. The tool does not check whether you answered that very question: if the agent asked two things and you answered one, the other leaves the sheet too. The top of the sheet says how many earlier questions and requests went this way, and `--replied` lists them with the start of what you wrote next. That list includes the ones you did answer. Commands such as `/compact` and messages from background jobs are not replies.
+- You wrote anything later in the same session. The tool does not check whether you answered that very question: if the agent asked two things and you answered one, the other leaves the sheet too. The top of the sheet says how many earlier questions and requests went this way, and `--replied` lists them with the start of what you wrote next. That list includes the ones you did answer. Commands such as `/compact` and messages from background jobs are not replies. A refusal in which you wrote what to do instead is one.
 - You answered in a resumed or forked copy of the session. Without an answer, only the newest copy is listed.
 - A later session in the same folder has a message from you with at least three of the question's telling words and at least 60% of them.
 - The files show it: a file you were asked about deleting is gone, a file you were asked to fill in was changed since, or git's own log has a later commit or push.
@@ -78,7 +80,7 @@ Rhetorical questions ("Why did it fail? Because..."), headings, quoted text and 
 
 ## What was tested
 
-Finding questions is pattern matching on English and Korean sentences. The four labelled sets are in `examples/`. First runs, before any fix:
+Finding questions is pattern matching on English and Korean sentences. The five labelled sets are in `examples/`. First runs, before any fix:
 
 | set | messages entirely right |
 |---|---|
@@ -86,8 +88,9 @@ Finding questions is pattern matching on English and Korean sentences. The four 
 | 24 harder invented messages, written after the rules | 13 of 24 |
 | 12 closing messages written by Claude Haiku for given situations | 6 of 12 |
 | 25 invented messages, 13 Korean and 12 English, written by a reviewing agent before it read the rules | 18 of 25 |
+| 20 invented messages, half Korean, written by another agent after 0.1.0, when it had read the README but not the rules | 12 of 20 |
 
-The last three rows are the ones to believe. In the review set 11 of the 17 waiting questions were found, one more was filed as an offer, and one extra line was listed. 10 of the 25 messages hold no question, which is the easier part. After fixes the sets pass except for two messages marked as known misses, but that only shows the rules now fit these texts. On a new message expect something like the first runs: for the Haiku messages the main point was right in 9 of 12, and most other errors were extra or misfiled lines.
+All rows but the first are the ones to believe. In the review set 11 of the 17 waiting questions were found, one more was filed as an offer, and one extra line was listed. 10 of the 25 messages hold no question, which is the easier part. In the last set 5 of the 10 waiting messages were found, and the four questions of a survey the agent had written were listed as if they were for you. After fixes the sets pass except for four messages marked as known misses, but that only shows the rules now fit these texts. On a new message expect something like the first runs: for the Haiku messages the main point was right in 9 of 12, and most other errors were extra or misfiled lines.
 
 The rest of the tests check the printed sheet, ages, every settling rule, escaping, hidden secrets, that the printed command is safe in a shell, and that transcripts stay unchanged.
 
@@ -106,7 +109,7 @@ jilmunji looks back instead: it covers sessions that ended before it was install
 - Claude Code deletes old transcripts after a while. What is gone cannot be listed.
 - `--all` reads every transcript and can take from seconds to a minute.
 - The transcript format is not documented and may change.
-- `~/.jilmunji/state.json` holds your done marks and the text of the last sheet, which may be private. On Linux and macOS only your account can read it. `jilmunji forget` deletes it and `JILMUNJI_HOME` moves it.
+- `~/.jilmunji/state.json` holds your done marks with their text and the text of the last sheet, which may be private. On Linux and macOS only your account can read it. `jilmunji forget` deletes it and `JILMUNJI_HOME` moves it.
 - Keys, tokens and passwords of common shapes are shown as `[hidden]` everywhere. Others are not recognised, so read a sheet before you share it.
 
 ## Development

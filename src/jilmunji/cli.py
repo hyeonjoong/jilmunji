@@ -113,15 +113,30 @@ def show(args: argparse.Namespace) -> int:
     except OSError as e:
         print(f"jilmunji: the numbers of this sheet could not be stored, so do not use them with done ({e})", file=sys.stderr)
     sys.stdout.write(f"Wrote {target}\n" if target else text)
+    sys.stdout.flush()
     return 0
+
+
+def done_text(value: object) -> str:
+    """0.1.0 stored only the time."""
+    return str(value[1]) if isinstance(value, list) and len(value) == 2 else "(marked by version 0.1.0, which did not store the text)"
 
 
 def done(args: argparse.Namespace) -> int:
     state = load_state()
+    if not args.which:
+        for key, value in state["done"].items():
+            print(f"{key}  {done_text(value)}")
+        print("To put one back: jilmunji done ID --undo" if state["done"] else "Nothing is marked done.")
+        return 0
     last = [x for x in state["last"] if isinstance(x, list) and len(x) == 2]
     picked = []
     for word in args.which:
         hit = last[int(word) - 1] if word.isascii() and word.isdigit() and len(word) < 6 and 1 <= int(word) <= len(last) else next((x for x in last if x[0] == word), None)
+        if hit is None and args.undo and word in state["done"]:
+            hit = [word, done_text(state["done"][word])]
+        if args.undo and (hit is None or hit[0] not in state["done"]):
+            raise UserError(f"Item {word} of the last sheet is not marked done. Nothing was changed. Run jilmunji done to list the done items with their ids, then jilmunji done ID --undo.")
         if hit is None:
             raise UserError(f"There is no item {word} on the last sheet, which has {len(last)}. Nothing was changed. Run jilmunji to see the numbers.")
         picked.append(hit)
@@ -129,7 +144,7 @@ def done(args: argparse.Namespace) -> int:
         if args.undo:
             state["done"].pop(key, None)
         else:
-            state["done"][key] = int(time.time())
+            state["done"][key] = [int(time.time()), text]
         print(f"{'Back on the sheet' if args.undo else 'Done'}: {text}")
     save_state(state)
     return 0
@@ -215,8 +230,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--replied", action="store_true", help="also list earlier questions that count as answered because you wrote later in the same session")
     sub = p.add_subparsers(dest="action")
     sub.add_parser("forget", help="delete the stored sheet and all done marks")
-    d = sub.add_parser("done", help="take items off the sheet by number or id")
-    d.add_argument("which", nargs="+", metavar="N")
+    d = sub.add_parser("done", help="take items off the sheet by number or id. Without a number: list the done items")
+    d.add_argument("which", nargs="*", metavar="N", help="number on the last sheet, or id")
     d.add_argument("--undo", action="store_true", help="put them back")
     a = sub.add_parser("answer", parents=[period], help="go through the items and write your answers to a file")
     a.add_argument("--offers", action="store_true", help="ask about offers too")
@@ -226,6 +241,9 @@ def main(argv: list[str] | None = None) -> int:
             setattr(args, name, value)
     try:
         return {"done": done, "answer": answer, "forget": forget}.get(args.action, show)(args)
+    except BrokenPipeError:  # "| head" has read enough
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 0
     except (UserError, OSError) as e:
         print(f"jilmunji: {e}", file=sys.stderr)
         return 1
