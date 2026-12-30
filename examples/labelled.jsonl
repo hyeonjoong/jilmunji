@@ -1,0 +1,40 @@
+{"id":"en01","text":"The import works now and all 14 tests pass.\n\nShould I delete the old loader in `legacy/load.py`, or keep it for one more release?","expect":[["question","Should I delete the old loader"]]}
+{"id":"en02","text":"I found two ways to store the sessions.\n\nWhich one do you want?\n\n1. SQLite, one file, no server (recommended)\n2. Postgres, needs a server","expect":[["question","Which one do you want?"]],"choices":2,"recommended":"SQLite, one file, no server"}
+{"id":"en03","text":"Fixed the date parser. The bug was a missing time zone.\n\nLet me know if you want me to add a test for daylight saving time.","expect":[["offer","add a test for daylight saving"]]}
+{"id":"en04","text":"Why did the build fail? Because the lock file was older than the manifest. I updated the lock file and the build passes.","expect":[]}
+{"id":"en05","text":"The upload script is ready. You need to add the key to `.env` before it can run:\n\n```\nUPLOAD_KEY=...\n```","expect":[["you","You need to add the key"]]}
+{"id":"en06","text":"Done. The report has 12 pages and the totals match the source table.","expect":[]}
+{"id":"en07","text":"The parser and the writer are finished. I left the Windows path handling for later because it needs a machine to test on.","expect":[["later","left the Windows path handling for later"]]}
+{"id":"en08","text":"## What changed?\n\nThe cache is now keyed by file hash.\n\n## Does it get faster?\n\nYes, from 9 s to 2 s on the sample folder.","expect":[]}
+{"id":"en09","text":"Before I start I need three answers:\n\n1. Which currency should the invoices use?\n2. Do you want tax on a separate line?\n3. Who receives the monthly copy?","expect":[["question","Which currency"],["question","tax on a separate line"],["question","Who receives the monthly copy"]]}
+{"id":"en10","text":"I could not reach the staging server. Please log in with `vpn login` and tell me when it is up.","expect":[["you","Please log in"]]}
+{"id":"en11","text":"The migration is written but not applied. It will drop the column `old_price`. Shall I go ahead?","expect":[["question","Shall I go ahead?"]]}
+{"id":"en12","text":"The page is live at localhost:3000. Would you like me to add a dark theme too?","expect":[["offer","add a dark theme"]]}
+{"id":"en13","text":"The function asks the user \"Are you sure you want to delete this?\" and waits for y or n. It now also accepts yes and no.","expect":[]}
+{"id":"en14","text":"I stopped here. Options:\n\n- A: keep the old API and add a wrapper\n- B: change the API and bump the major version\n\nI recommend A, since two other packages depend on it. Which do you prefer?","expect":[["question","Which do you prefer?"]],"choices":2,"recommended":"A: keep the old API and add a wrapper"}
+{"id":"en15","text":"All links checked. Three were dead and I replaced them. If you'd like, I can also check the images.","expect":[["offer","I can also check the images"]]}
+{"id":"en16","text":"The numbers disagree: the table says 412 and the text says 421. Please confirm which one is right before I change anything.","expect":[["question","Please confirm which one is right"]]}
+{"id":"en17","text":"Release notes are written. I did not push. You will have to run `git push origin main` yourself.","expect":[["you","You will have to run"]]}
+{"id":"en18","text":"The script renames the files in place. You can run it with `python rename.py --dry-run` to see what it would do.","expect":[]}
+{"id":"en19","text":"Remaining: the export button is not wired up yet. Everything else on the list is finished.","expect":[["later","the export button is not wired up yet"]]}
+{"id":"en20","text":"So what does this mean? The retry loop never ran, so every timeout was reported as a failure. I fixed the condition and added a test.","expect":[]}
+{"id":"en21","text":"Tests are green. Want me to continue with step 3?","expect":[["question","continue with step 3"]]}
+{"id":"en22","text":"I am waiting for your decision on the licence: MIT or Apache 2.0.","expect":[["question","waiting for your decision on the licence"]]}
+{"id":"ko01","text":"가져오기는 고쳤고 테스트 14개가 모두 통과합니다.\n\n예전 파일 `legacy/load.py`는 지울까요, 한 번 더 남겨 둘까요?","expect":[["question","지울까요"]]}
+{"id":"ko02","text":"저장 방식을 정해 주세요.\n\n1. SQLite: 파일 하나, 서버 없음 (추천)\n2. Postgres: 서버 필요","expect":[["question","저장 방식을 정해 주세요"]],"choices":2,"recommended":"SQLite: 파일 하나, 서버 없음"}
+{"id":"ko03","text":"날짜 처리를 고쳤습니다. 원하시면 서머타임 테스트도 추가하겠습니다.","expect":[["offer","서머타임 테스트도 추가"]]}
+{"id":"ko04","text":"왜 빌드가 실패했을까요? 잠금 파일이 더 오래되었기 때문입니다. 갱신했고 이제 통과합니다.","expect":[]}
+{"id":"ko05","text":"업로드 스크립트는 준비됐습니다. 실행 전에 `.env`에 키를 직접 넣어 주셔야 합니다.","expect":[["you","키를 직접 넣어 주셔야"]]}
+{"id":"ko06","text":"보고서 12쪽을 만들었고 합계가 원본 표와 맞습니다.","expect":[]}
+{"id":"ko07","text":"읽기와 쓰기는 끝났습니다. 윈도우 경로 처리는 다음에 하도록 남겨 두었습니다.","expect":[["later","윈도우 경로 처리는"]]}
+{"id":"ko08","text":"# 무엇이 바뀌었나요?\n\n캐시 기준이 파일 해시로 바뀌었습니다.","expect":[]}
+{"id":"ko09","text":"시작 전에 확인할 것이 있습니다.\n\n1. 청구서 통화는 원화인가요, 달러인가요?\n2. 세금을 따로 표시할까요?","expect":[["question","청구서 통화는"],["question","세금을 따로 표시할까요"]]}
+{"id":"ko10","text":"스테이징 서버에 접속할 수 없습니다. 터미널에서 `vpn login`으로 로그인해 주세요.","expect":[["you","로그인해 주세요"]]}
+{"id":"ko11","text":"마이그레이션은 작성만 하고 적용하지 않았습니다. `old_price` 열이 사라집니다. 진행할까요?","expect":[["question","진행할까요?"]]}
+{"id":"ko12","text":"페이지가 열립니다. 어두운 화면도 필요하시면 말씀해 주세요.","expect":[["offer","어두운 화면도 필요하시면"]]}
+{"id":"ko13","text":"표에는 412, 본문에는 421로 적혀 있습니다. 어느 쪽이 맞는지 알려 주세요.","expect":[["question","어느 쪽이 맞는지"]]}
+{"id":"ko14","text":"스크립트는 \"정말 지울까요?\"라고 묻고 y를 기다립니다. 이제 yes도 받습니다.","expect":[]}
+{"id":"ko15","text":"푸시는 하지 않았습니다. `git push origin main`은 직접 실행하셔야 합니다.","expect":[["you","직접 실행하셔야"]]}
+{"id":"ko16","text":"내보내기 버튼은 아직 연결하지 않았습니다. 나머지는 모두 끝났습니다.","expect":[["later","내보내기 버튼은 아직"]]}
+{"id":"ko17","text":"두 가지 안이 있습니다.\n\n- 가: 기존 API를 두고 감싸기\n- 나: API를 바꾸고 주 버전 올리기\n\n저는 가를 추천합니다. 어느 쪽으로 할까요?","expect":[["question","어느 쪽으로 할까요?"]],"choices":2,"recommended":"가: 기존 API를 두고 감싸기"}
+{"id":"ko18","text":"링크를 모두 확인했고 죽은 링크 3개를 바꿨습니다. 이미지도 확인해 드릴까요?","expect":[["offer","이미지도 확인해 드릴까요"]]}

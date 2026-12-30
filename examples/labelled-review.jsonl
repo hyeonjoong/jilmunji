@@ -1,0 +1,25 @@
+{"id": "r-ko01", "text": "로그인 화면을 고쳤습니다. 테스트 12개가 모두 통과했습니다.\n\n이대로 배포할까요?", "expect": [["question", "배포할까요"]]}
+{"id": "r-ko02", "text": "원인은 캐시 만료 시간이었습니다. 왜 어제는 괜찮았을까요? 어제는 서버를 재시작했기 때문입니다. 수정은 끝났습니다.", "expect": []}
+{"id": "r-ko03", "text": "초안을 두 가지로 만들었습니다.\n\n1. 표지는 파란색과 회색 중 어느 쪽이 좋으신가요?\n2. 마감은 금요일이 맞나요?\n\n답을 주시면 이어서 하겠습니다.", "expect": [["question", "어느 쪽이 좋으신가요"], ["question", "금요일이 맞나요"]]}
+{"id": "r-ko04", "text": "메일 초안을 저장했습니다. 받는 사람 주소를 알려주세요.", "expect": [["question", "받는 사람 주소를 알려주세요"]]}
+{"id": "r-ko05", "text": "정리를 마쳤습니다. 궁금한 점이 있으면 언제든 물어보세요.", "expect": []}
+{"id": "r-ko06", "text": "삭제 대상은 파일 40개입니다. 되돌릴 수 없으니 진행해도 되는지 확인 부탁드립니다.", "expect": [["question", "진행해도 되는지 확인 부탁드립니다"]]}
+{"id": "r-ko07", "text": "FAQ 문서를 추가했습니다.\n\n```\nQ: 환불은 언제 되나요?\nA: 3일 안에 됩니다.\n```\n\n빌드도 통과했습니다.", "expect": []}
+{"id": "r-ko08", "text": "A안은 빠르고 B안은 안전합니다. 저는 B안을 권합니다. 어떤 안으로 갈지 정해 주시면 바로 시작하겠습니다.", "expect": [["question", "어떤 안으로 갈지 정해 주시면"]]}
+{"id": "r-ko09", "text": "보고서를 다듬었습니다. 혹시 더 필요한 것이 있으신가요?", "expect": [["offer", "혹시 더 필요한 것이 있으신가요?"]]}
+{"id": "r-ko10", "text": "설정 파일이 두 개입니다. 운영 서버는 어느 파일을 쓰나요? 그걸 알아야 다음 단계로 갈 수 있습니다.", "expect": [["question", "어느 파일을 쓰나요"]]}
+{"id": "r-ko11", "text": "사용자가 \"언제 끝나나요?\"라고 물으면 남은 시간을 보여주도록 바꿨습니다. 테스트 통과했습니다.", "expect": []}
+{"id": "r-ko12", "text": "결제 모듈 이전에는 관리자 권한이 필요합니다. 권한을 주시겠어요, 아니면 읽기 전용으로 계속할까요", "expect": [["question", "읽기 전용으로 계속할까요"]]}
+{"id": "r-ko13", "text": "번역을 끝냈습니다. 제목은 '봄의 기록'으로 할지 '봄날 기록'으로 할지 골라 주세요. 본문은 그대로 두었습니다.", "expect": [["question", "골라 주세요"]]}
+{"id": "r-en01", "text": "The migration is ready and all 48 tests pass.\n\nShould I run it against staging now?", "expect": [["question", "Should I run it against staging"]]}
+{"id": "r-en02", "text": "Why did it fail? The token had expired. I refreshed it and the job is green.", "expect": []}
+{"id": "r-en03", "text": "Two things I need from you:\n\n- Which region should the bucket live in?\n- Do you want versioning on?\n\nEverything else is done.", "expect": [["question", "Which region"], ["question", "Do you want versioning"]]}
+{"id": "r-en04", "text": "I drafted the reply. Let me know which of the two subject lines you prefer.", "expect": [["question", "which of the two subject lines"]]}
+{"id": "r-en05", "text": "Done. The README now covers setup and limits. Let me know if you have any questions!", "expect": [["offer", "Let me know if you have any questions!"]]}
+{"id": "r-en06", "text": "I have not deleted anything yet. Please confirm that the old backups can go.", "expect": [["question", "Please confirm that the old backups"]]}
+{"id": "r-en07", "text": "I added a help page with the headings \"How do I reset my password?\" and \"Where is my invoice?\". The link check passes.", "expect": []}
+{"id": "r-en08", "text": "The endpoint returns `/search?q=test` correctly now. No further changes were needed.", "expect": []}
+{"id": "r-en09", "text": "Want me to open a pull request, or would you rather review the branch first? The branch is feature/import and it builds cleanly.", "expect": [["question", "open a pull request"]]}
+{"id": "r-en10", "text": "I can't continue without the API base URL. What is it? I left a placeholder in config.toml.", "expect": [["question", "What is it"]]}
+{"id": "r-en11", "text": "The report is finished. Is there anything else I can help with?", "expect": [["offer", "Is there anything else I can help with?"]]}
+{"id": "r-en12", "text": "Option A keeps the old schema; option B rewrites it. I recommend A. Tell me which one to go with and I will start.", "expect": [["question", "Tell me which one to go with"]]}

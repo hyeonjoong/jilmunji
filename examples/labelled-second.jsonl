@@ -1,0 +1,24 @@
+{"id": "s01", "text": "Everything is in place except the domain. Do we point it at the new server now or after the weekend?", "expect": [["question", "Do we point it at the new server now"]]}
+{"id": "s02", "text": "I drafted the letter to the supplier. Take a look and say if the tone is right.", "expect": [["question", "say if the tone is right"]], "known_miss": true}
+{"id": "s03", "text": "The app crashes only on Android 12. I can't reproduce it here, so someone with that phone has to try the build I left in `out/app.apk`.", "expect": [["you", "someone with that phone has to try"]], "known_miss": true}
+{"id": "s04", "text": "Two things are open:\n\n1. The logo file is missing. Can you send it?\n2. The footer year is hard-coded. I'll fix that in the next round.", "expect": [["question", "Can you send it?"], ["later", "fix that in the next round"]]}
+{"id": "s05", "text": "Summary:\n\n- 3 files changed\n- 21 tests pass\n- nothing left to do\n\nReady to merge whenever you are.", "expect": []}
+{"id": "s06", "text": "What you need to know: the export now writes UTF-8 with a BOM, so Excel opens it correctly.", "expect": []}
+{"id": "s07", "text": "The price list has two entries for the same item, 12.50 and 12.80. I kept 12.80 for now. Is that the right one?", "expect": [["question", "Is that the right one?"]]}
+{"id": "s08", "text": "Next steps:\n\n1. Add retry to the mail sender\n2. Write the admin guide", "expect": [["later", "Add retry to the mail sender"], ["later", "Write the admin guide"]]}
+{"id": "s09", "text": "To finish the setup:\n\n1. Open the billing page and turn on the API\n2. Copy the key into `config.toml`\n\nAfter that the job runs by itself every night.", "expect": [["you", "Open the billing page"], ["you", "Copy the key"]]}
+{"id": "s10", "text": "I have not deployed anything. Say the word and I will.", "expect": [["question", "Say the word"]]}
+{"id": "s11", "text": "If you want to run it by hand, use `make run`. The nightly job does the same thing.", "expect": []}
+{"id": "s12", "text": "The FAQ page now has six entries, among them \"How do I reset my password?\" and \"Can I change my plan?\".", "expect": []}
+{"id": "s13", "text": "The question was whether the index helps. It does: the query dropped from 800 ms to 40 ms.", "expect": []}
+{"id": "s14", "text": "Dropping the table would lose 300 rows that exist nowhere else. OK to drop it, or should I export them first? I'd export them first.", "expect": [["question", "OK to drop it"]]}
+{"id": "s15", "text": "Anything else you want changed on this page?", "expect": [["offer", "Anything else you want changed"]]}
+{"id": "s16", "text": "두 파일의 내용이 다릅니다. 최종본이 어느 쪽인가요?", "expect": [["question", "최종본이 어느 쪽인가요?"]]}
+{"id": "s17", "text": "서버 비용이 한 달 3만 원에서 9만 원으로 오릅니다. 괜찮으시면 바꾸겠습니다.", "expect": [["question", "괜찮으시면 바꾸겠습니다"]]}
+{"id": "s18", "text": "배포 전에 관리자 계정이 필요합니다. 계정은 제가 만들 수 없으니 콘솔에서 만들어 주세요.", "expect": [["you", "콘솔에서 만들어 주세요"]]}
+{"id": "s19", "text": "목차는 이렇게 잡았습니다.\n\n1. 배경\n2. 방법\n3. 결과\n\n이대로 쓸까요?", "expect": [["question", "이대로 쓸까요?"]]}
+{"id": "s20", "text": "버튼을 누르면 \"저장할까요?\" 창이 뜹니다. 사용자가 직접 입력한 값도 그대로 남습니다.", "expect": []}
+{"id": "s21", "text": "남은 일:\n\n- 영어 번역 검수\n- 이미지 용량 줄이기", "expect": [["later", "영어 번역 검수"], ["later", "이미지 용량 줄이기"]]}
+{"id": "s22", "text": "메일 초안을 써 두었습니다. 보내도 될까요?", "expect": [["question", "보내도 될까요?"]]}
+{"id": "s23", "text": "차이가 왜 생겼는지 확인했습니다. 반올림 시점이 달랐습니다. 지금은 두 값이 같습니다.", "expect": []}
+{"id": "s24", "text": "발표 자료를 14장으로 줄였습니다. 표지 사진도 바꿔 볼까요?", "expect": [["offer", "표지 사진도 바꿔 볼까요?"]]}

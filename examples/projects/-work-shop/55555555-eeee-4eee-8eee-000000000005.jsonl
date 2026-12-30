@@ -1,0 +1,3 @@
+{"type": "custom-title", "customTitle": "Nightly check", "sessionId": "55555555-eeee-4eee-8eee-000000000005"}
+{"type": "user", "uuid": "example-013", "sessionId": "55555555-eeee-4eee-8eee-000000000005", "cwd": "/work/shop", "entrypoint": "sdk-cli", "isSidechain": false, "timestamp": "2026-12-29T18:00:00Z", "message": {"role": "user", "content": "check the links"}}
+{"type": "assistant", "uuid": "example-014", "sessionId": "55555555-eeee-4eee-8eee-000000000005", "cwd": "/work/shop", "entrypoint": "sdk-cli", "isSidechain": false, "timestamp": "2026-12-29T18:01:00Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "Should I fix the dead link?"}], "id": "msg_example_014"}}
